@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-noir: #0B0B0B;
+  --color-noir-soft: #141311;
+  --color-rich-gold: #8A6B1F;
+  --color-gold-foil: #E3C569;
+  --color-antique-gold: #B8923A;
+  --color-cream: #FAF5EC;
+  --color-blush: #F1DDD3;
+  --color-champagne: #E8D5A8;
+  --color-taupe: #6B6258;
+  --color-hairline: #E6DDCB;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-script: "Pinyon Script", cursive;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF5EC;
+    color: #0B0B0B;
+    overflow-x: clip;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-urdu), var(--font-sans);
+  }
+}
+
+/* Luxury gold text shimmer & foil gradients */
+.gold-foil-text {
+  background: linear-gradient(
+    110deg,
+    #8A6B1F 0%,
+    #B8923A 25%,
+    #E3C569 50%,
+    #B8923A 75%,
+    #8A6B1F 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-foil-shimmer {
+  animation: goldShimmer 6s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* Outlined editorial marquee typography */
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(184, 146, 58, 0.55);
+  transition: -webkit-text-stroke-color 0.3s ease, color 0.3s ease;
+}
+
+.marquee-outline:hover {
+  color: rgba(227, 197, 105, 0.16);
+  -webkit-text-stroke: 1px #E3C569;
+}
+
+/* Subtle organic film grain overlay */
+.film-grain {
+  background-image: radial-gradient(rgba(227, 197, 105, 0.08) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Arch mask */
+.arch-mask {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+}
+
+/* Marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  animation: marqueeScroll 44s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+html[dir="rtl"] .animate-marquee-slow {
+  animation-direction: reverse;
+}
+
+/* Gentle bounce every 6s for Floating WhatsApp */
+@keyframes whatsappBounce6s {
+  0%, 84%, 100% {
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-7px);
+  }
+  92% {
+    transform: translateY(0);
+  }
+  95% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-wa-bounce {
+  animation: whatsappBounce6s 6s ease-in-out infinite;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gold-foil-shimmer,
+  .animate-marquee-slow,
+  .animate-wa-bounce {
+    animation: none !important;
+  }
+}
